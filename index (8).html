@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="fa">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title>نامه عاشقانه برای ماریا 💌</title>
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;600&display=swap');
+  *{box-sizing:border-box;margin:0;padding:0;font-family:'Vazirmatn',sans-serif}
+  html,body{height:100%}
+  body{
+    background:#000;color:#fff;
+    display:flex;align-items:center;justify-content:center;
+    overflow:hidden;transition:background 1s ease;height:100vh;
+  }
+  .fade-in{animation:fadeIn 1.4s ease forwards}
+  .fade-out{animation:fadeOut .9s ease forwards}
+  @keyframes fadeIn {from{opacity:0}to{opacity:1}}
+  @keyframes fadeOut{from{opacity:1}to{opacity:0}}
+
+  #welcome{font-size:2rem;text-align:center;padding:10px}
+  #startBtn, button {padding:12px 26px;border-radius:40px;border:1px solid rgba(255,255,255,.18);background:rgba(255,255,255,.08);color:#fff;cursor:pointer}
+  #startBtn{display:none}
+  #colorPicker{display:none;flex-direction:column;align-items:center;gap:18px}
+  #okBtn{
+    position:fixed;
+    bottom:100px; /* 🔼 کمی بالاتر از قبل */
+    left:50%;
+    transform:translateX(-50%);
+  }
+  #letter{display:none;max-width:720px;padding:36px;border-radius:18px;background:rgba(0,0,0,.45);backdrop-filter:blur(6px);line-height:1.9;font-size:1.05rem;text-align:justify}
+  .heart{position:absolute;color:rgba(255,100,150,.85);animation:float 6s linear infinite;pointer-events:none}
+  @keyframes float{0%{transform:translateY(0) scale(1);opacity:1}100%{transform:translateY(-900px) scale(1.4);opacity:0}}
+  #errorMsg{position:fixed;top:18px;left:50%;transform:translateX(-50%);background:rgba(0,0,0,.6);padding:8px 14px;border-radius:12px;display:none;border:1px solid rgba(255,255,255,.12)}
+  #debug{position:fixed;right:12px;bottom:12px;font-size:.8rem;opacity:.6}
+</style>
+</head>
+<body>
+
+  <div id="welcome">💖 عشقم خوش اومدی 💖</div>
+  <button id="startBtn">برای خواندن نامه کلیک کن</button>
+
+  <div id="colorPicker">
+    <p>🎨 رنگ پس‌زمینهٔ نامه را انتخاب کن:</p>
+    <input type="color" id="bgColor" value="#000000">
+    <button id="okBtn">باشه 💌</button>
+  </div>
+
+  <div id="letter"></div>
+
+  <div id="errorMsg"></div>
+  <div id="debug"></div>
+
+  <!-- 🎵 فایل آهنگ خودت (در کنار HTML بگذار) -->
+  <audio id="music" loop>
+    <source src="Elley Duhé - MIDDLE OF THE NIGHT.mp3" type="audio/mp3">
+  </audio>
+
+<script>
+const welcome = document.getElementById('welcome');
+const startBtn = document.getElementById('startBtn');
+const colorPicker = document.getElementById('colorPicker');
+const okBtn = document.getElementById('okBtn');
+const letterDiv = document.getElementById('letter');
+const music = document.getElementById('music');
+
+setTimeout(() => {
+  welcome.classList.add('fade-out');
+  setTimeout(() => {
+    welcome.style.display = 'none';
+    startBtn.style.display = 'block';
+    startBtn.classList.add('fade-in');
+  }, 1000);
+}, 2500);
+
+startBtn.addEventListener('click', () => {
+  startBtn.classList.add('fade-out');
+  setTimeout(() => {
+    startBtn.style.display = 'none';
+    colorPicker.style.display = 'flex';
+    colorPicker.classList.add('fade-in');
+  }, 1000);
+});
+
+okBtn.addEventListener('click', () => {
+  const color = document.getElementById('bgColor').value;
+  document.body.style.background = color;
+  colorPicker.classList.add('fade-out');
+  setTimeout(() => {
+    colorPicker.style.display = 'none';
+    letterDiv.style.display = 'block';
+    letterDiv.classList.add('fade-in');
+    typeWriter();
+
+    // 🎧 شروع پخش از ثانیه ۲۲
+    music.currentTime = 22;
+    music.play();
+
+    spawnHearts();
+  }, 800);
+});
+
+const letterText = `
+این نامه مجازی است.
+اما خاص و منحصر به فرد ...
+
+در این دنیا ارزشمند ترین چیز ها بسیار کمیاب هستن.
+کمیابی یعنی اگر از دست برود دیگر شاید هیچوقت مثل او نباشد...
+مانند عشقی بین و من و تو...
+مانند من ، مانند تو که همدیگه را تکمیل میکنیم.
+اگر هم هر کدوم تکمیل باشیم ارتقا پیدا میکنیم.
+این نامه برای یادآوری این عشق است.
+چیزی که کمیاب است ، چیزی که در این دنیا بسیار کم پیدا میشود...
+عشق بینهایت در جریانه اما کی این انرژی رو بیدار میکنه؟ من و تو ...
+در همین لحظه تو قلبت عشق رو احساس کن....
+من رو احساس کن....
+منم تورو احساس میکنم...
+ما دو نفریم که هیچوقت مثل همدیگه رو پیدا نمیکنیم.
+چون نمیتوانیم ، چون وجود نداره....
+این حس و احساسی که شکل گرفته بین من و تو
+یک میدان انرژی و مغناطیسی رو شکل داده...
+هر خنده هر نگاه 
+هر نفس ، عشق و علاقه رو بیشتر میکنه....
+هر روز چیزی جدید در انتظاره، عشقی بینهایت بین ما
+مهیار ، ماریا...
+
+نامه ای برای همسر قشنگم ، ماریا 💖
+`;
+
+let i = 0;
+function typeWriter() {
+  if (i < letterText.length) {
+    letterDiv.innerHTML += letterText.charAt(i);
+    i++;
+    setTimeout(typeWriter, 60);
+  }
+}
+
+function spawnHearts() {
+  setInterval(() => {
+    const heart = document.createElement('div');
+    heart.classList.add('heart');
+    heart.innerHTML = '❤';
+    heart.style.left = Math.random() * window.innerWidth + 'px';
+    heart.style.fontSize = Math.random() * 20 + 10 + 'px';
+    document.body.appendChild(heart);
+    setTimeout(() => heart.remove(), 6000);
+  }, 600);
+}
+</script>
+
+</body>
+</html>
